@@ -1,0 +1,192 @@
+{
+  "project_name": "tsx_esg_golden",
+  "version": "1.0",
+  "description": "15-field ESG schema aligned with golden.jsonl labels. Flag fields use 1/0/3 encoding.",
+  "extraction_schema": [
+    {
+      "name": "esg_report_flag",
+      "type": "string",
+      "description": "Does the company publish a dedicated ESG/sustainability report? Y=yes, empty=no. Map to 1 for Y, 0 otherwise.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "Y \u2192 1, empty \u2192 0"
+    },
+    {
+      "name": "scope_1_tco2e",
+      "type": "number",
+      "description": "TABLE-HUNT: Find columns labeled Scope 1/Direct GHG/tCO2e. Extract FULL integer from table cell. Remove commas. Direct emissions from owned sources.",
+      "required": true,
+      "semantic_type": "number",
+      "physical_type": "text",
+      "nullable": true,
+      "provenance_required": true,
+      "unit": "tCO2e",
+      "expected_range": [
+        100,
+        50000000
+      ],
+      "extraction_hint": "table_priority"
+    },
+    {
+      "name": "scope_2_location_tco2e",
+      "type": "number",
+      "description": "TABLE-HUNT: Find columns labeled Scope 2/Location-based. Extract FULL integer. Distinct from market-based column. Indirect emissions from purchased energy.",
+      "required": true,
+      "semantic_type": "number",
+      "physical_type": "text",
+      "nullable": true,
+      "provenance_required": true,
+      "unit": "tCO2e",
+      "expected_range": [
+        100,
+        50000000
+      ],
+      "extraction_hint": "table_priority"
+    },
+    {
+      "name": "scope_2_market_tco2e",
+      "type": "number",
+      "description": "TABLE-HUNT: Find columns labeled Scope 2/Market-based. Extract FULL integer. Distinct from location-based column. Usually smaller due to renewables.",
+      "required": true,
+      "semantic_type": "number",
+      "physical_type": "text",
+      "nullable": true,
+      "provenance_required": true,
+      "unit": "tCO2e",
+      "expected_range": [
+        100,
+        50000000
+      ],
+      "extraction_hint": "table_priority"
+    },
+    {
+      "name": "scope_3_tco2e",
+      "type": "number",
+      "description": "TABLE-HUNT: Find columns labeled Scope 3/Value chain. Often the LARGEST number. Extract FULL integer. May be in separate table.",
+      "required": true,
+      "semantic_type": "number",
+      "physical_type": "text",
+      "nullable": true,
+      "provenance_required": true,
+      "unit": "tCO2e",
+      "expected_range": [
+        1000,
+        100000000
+      ],
+      "extraction_hint": "table_priority"
+    },
+    {
+      "name": "sbti_held",
+      "type": "string",
+      "description": "Does the company hold an SBTi-validated target? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "tcfd_reference_flag",
+      "type": "string",
+      "description": "Does the report reference TCFD framework? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "sasb_reference_flag",
+      "type": "string",
+      "description": "Does the report reference SASB standards? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "gri_reference_flag",
+      "type": "string",
+      "description": "Does the report reference GRI standards? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "governance_incentives_flag",
+      "type": "string",
+      "description": "Does the company link executive compensation to ESG performance? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "use_of_eacs_flag",
+      "type": "string",
+      "description": "Does the company use Energy Attribute Certificates (EACs/RECs)? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "tnfd_reference_flag",
+      "type": "string",
+      "description": "Does the report reference TNFD framework? 1=yes, 0=no.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, no/None \u2192 0"
+    },
+    {
+      "name": "ifrs_reference_flag",
+      "type": "string",
+      "description": "Does the report reference IFRS S2 standards? 1=yes, 0=no, 3=partial.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, partial \u2192 3, no/None \u2192 0"
+    },
+    {
+      "name": "use_of_carbon_credits_flag",
+      "type": "string",
+      "description": "Does the company use carbon credits/offsets? 1=yes, 0=no, 3=exploring.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": false,
+      "provenance_required": true,
+      "golden_format": "yes \u2192 1, exploring \u2192 3, no/None \u2192 0"
+    },
+    {
+      "name": "emissions_verification_status",
+      "type": "string",
+      "description": "Level of third-party assurance for emissions data. limited=limited assurance, reasonable=reasonable assurance, none=no verification.",
+      "required": true,
+      "semantic_type": "string",
+      "physical_type": "text",
+      "nullable": true,
+      "provenance_required": true,
+      "golden_format": "limited assurance \u2192 limited, reasonable assurance \u2192 reasonable"
+    }
+  ]
+}
